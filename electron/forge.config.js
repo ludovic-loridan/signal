@@ -45,7 +45,7 @@ const packagerConfig = {
         CFBundleTypeExtensions: ["mid"],
         CFBundleTypeName: "MIDI File",
         CFBundleTypeRole: "Editor",
-        LSHandlerRank: "Owner",
+        LSHandlerRank: "Alternate",
       },
     ],
     LSMultipleInstancesProhibited: true,
@@ -55,7 +55,7 @@ const packagerConfig = {
 switch (platform) {
   case "darwin":
     packagerConfig.platform = "darwin"
-    packagerConfig.appBundleId = "jp.codingcafe.signal.dev"
+    packagerConfig.appBundleId = "com.ludovicloridan.signal.livesync"
     packagerConfig.osxSign = {
       platform: "darwin",
       identity: process.env.APPLE_DEVELOPER_CERTIFICATE_NAME,

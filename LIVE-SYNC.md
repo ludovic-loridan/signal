@@ -21,17 +21,19 @@ The upstream project currently requires Node 24 and pnpm 10.34.5 (see `package.j
 ```sh
 git clone --branch fluuute-live-sync https://github.com/ludovic-loridan/signal.git
 cd signal
-pnpm install
+pnpm install --frozen-lockfile
+pnpm exec turbo run build --filter='./packages/*'
+npm ci --prefix electron
 pnpm dev:electron
 ```
 
 For a separate local macOS package:
 
 ```sh
-pnpm package:electron:darwin
+SKIP_SIGNING=true pnpm package:electron:darwin
 ```
 
-Do not replace an existing Signal installation until the fork has been tested. Packaging or launching a self-built app may require local signing/configuration. This project does not modify FLUUUTE or its simulator.
+The fork's desktop bundle is named Signal Live Sync and uses a separate macOS bundle identifier for Darwin packages. Do not replace an existing Signal installation until the fork has been tested. Packaging or launching a self-built app may require local signing/configuration. The fork workflow builds an unsigned Apple Silicon artifact when GitHub Actions is enabled; it uses placeholder Firebase settings for the local-only workflow. If developing locally, use the same environment variables from the workflow if the upstream app requires Firebase configuration. This project does not modify FLUUUTE or its simulator.
 
 ## Safety and verification
 

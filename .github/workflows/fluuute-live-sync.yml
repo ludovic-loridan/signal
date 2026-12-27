@@ -1,0 +1,38 @@
+name: FLUUUTE Live Sync macOS
+on:
+  push:
+    branches: [fluuute-live-sync]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 35
+    env:
+      SKIP_SIGNING: "true"
+      FIREBASE_API_KEY: replay
+      FIREBASE_AUTH_DOMAIN: replay.invalid
+      FIREBASE_PROJECT_ID: replay
+      FIREBASE_STORAGE_BUCKET: replay
+      FIREBASE_MESSAGING_SENDER_ID: "0"
+      FIREBASE_APP_ID: replay
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-electron
+      - run: pnpm --dir app typecheck
+      - run: pnpm --dir app exec vitest run src/services/LiveSync.test.ts
+      - run: npx electron-forge package --platform=darwin --arch=arm64
+        working-directory: electron
+      - name: Archive app bundle
+        run: |
+          APP="$(find electron/out -name '*.app' -maxdepth 2 -type d -print -quit)"
+          test -n "$APP"
+          ditto -c -k --sequesterRsrc --keepParent "$APP" Signal-Live-Sync-arm64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Signal-Live-Sync-macOS-arm64
+          path: Signal-Live-Sync-arm64.zip
+          if-no-files-found: error
