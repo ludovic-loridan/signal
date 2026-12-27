@@ -1,4 +1,4 @@
-name: FLUUUTE Live Sync macOS
+name: FLUUUTE Live Sync macOS (Intel runner fallback)
 on:
   push:
     branches: [fluuute-live-sync]
@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 35
     env:
       SKIP_SIGNING: "true"
