@@ -18,6 +18,7 @@ const packagerConfig = {
     "^/tsconfig.preload.json",
     "^/node_modules",
     "^/scripts",
+    "^/quicklook",
     "^/out",
     "^/rolldown.config.mjs",
     "^/forge.config.js",

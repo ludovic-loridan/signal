@@ -10,6 +10,7 @@
     "build": "tsc && rolldown -c",
     "package": "npm run build && electron-forge package",
     "package:darwin": "npm run build && electron-forge package --platform=darwin",
+    "package:darwin:local": "npm run build && SKIP_SIGNING=true electron-forge package --platform=darwin --arch=arm64 && bash quicklook/embed.sh \"out/Signal Live Sync-darwin-arm64/Signal Live Sync.app\"",
     "bump": "node ./scripts/bumpBuildVersion.js",
     "generate-appx-manifest": "npm start --prefix scripts/generate-appx-manifest",
     "make": "npm run bump && npm run build && electron-forge make",
