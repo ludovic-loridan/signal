@@ -4,6 +4,7 @@ import { hasFSAccess } from "../actions/file"
 import { toggleRecording } from "../actions/toggleRecording"
 import { useCloudFile } from "../features/cloud-file/hooks/useCloudFile"
 import { midiRecorder, player, songStore } from "../services/services"
+import { saveLiveSyncPath } from "../services/LiveSync"
 import { useAuth } from "./useAuth"
 import { useElectronSongFile } from "./useElectronSongFile"
 import { useHistory } from "./useHistory"
@@ -47,6 +48,11 @@ export const useGlobalKeyboardShortcut = () => {
   }
 
   const handleSave = async () => {
+    const live = saveLiveSyncPath(songStore.song.filepath)
+    if (live !== null) {
+      await live
+      return
+    }
     if (isLoggedIn) {
       await saveCloudSong()
     } else if (isRunningInElectron()) {

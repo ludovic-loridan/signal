@@ -98,6 +98,8 @@ const api: ElectronAPI = {
   showOpenDirectoryDialog: invoke("showOpenDirectoryDialog"),
   showSaveDialog: invoke("showSaveDialog"),
   saveFile: invoke("saveFile"),
+  writeMidiIfUnchanged: invoke("writeMidiIfUnchanged"),
+  setLiveSyncEnabled: invoke("setLiveSyncEnabled"),
   readFile: invoke("readFile"),
   searchSoundFonts: invoke("searchSoundFonts"),
   addRecentDocument: invoke("addRecentDocument"),

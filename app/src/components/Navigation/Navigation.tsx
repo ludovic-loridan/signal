@@ -17,6 +17,7 @@ import { envString } from "../../localize/envString"
 import { Localized, useLocalization } from "../../localize/useLocalization"
 import { EditMenuButton } from "./EditMenuButton"
 import { FileMenuButton } from "./FileMenuButton"
+import { LiveSyncButton } from "./LiveSyncButton"
 import { IconStyle, SecondaryTabTitle, Tab, TabTitle, tabStyle } from "./Tab"
 import { UserButton } from "./UserButton"
 
@@ -188,6 +189,7 @@ export const Navigation: FC = () => {
         </>
       )}
 
+      {isRunningInElectron() && <LiveSyncButton />}
       <UserButton />
     </div>
   )

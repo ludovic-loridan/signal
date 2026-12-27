@@ -13,6 +13,7 @@ import { signInWithBrowser } from "./auth"
 import { loadDialogFolder, saveDialogFolder } from "./dialogFolder"
 import type { FirebaseCredential } from "./FirebaseCredential"
 import type { TextFieldCommand } from "./preload"
+import { writeMidiIfUnchanged } from "./liveSyncFile"
 
 interface Callbacks {
   getMainWindow: () => BrowserWindow | null
@@ -64,7 +65,7 @@ const api = ({
     const path = fileObj.filePaths[0]
     saveDialogFolder(dirname(path))
     const content = await readFile(path)
-    return { path, content: content.buffer }
+    return { path, content: Uint8Array.from(content).buffer }
   },
   showOpenDirectoryDialog: async () => {
     const fileObj = await dialog.showOpenDialog({
@@ -81,10 +82,15 @@ const api = ({
   saveFile: async (_e: IpcMainInvokeEvent, path: string, data: ArrayBuffer) => {
     await writeFile(path, Buffer.from(data))
   },
+  setLiveSyncEnabled: async (_e: IpcMainInvokeEvent, enabled: boolean) => {
+    getMainWindow()?.webContents.setBackgroundThrottling(!enabled)
+  },
+  writeMidiIfUnchanged: async (_e: IpcMainInvokeEvent, path: string, expected: ArrayBuffer, data: ArrayBuffer) =>
+    writeMidiIfUnchanged(path, expected, data),
   readFile: async (_e: IpcMainInvokeEvent, path: string) => {
     const filePath = isAbsolute(path) ? path : join(app.getAppPath(), path)
     const content = await readFile(filePath)
-    return content.buffer
+    return Uint8Array.from(content).buffer
   },
   searchSoundFonts: async (_e: IpcMainInvokeEvent, path: string) => {
     const files = await readdir(path, { withFileTypes: true })

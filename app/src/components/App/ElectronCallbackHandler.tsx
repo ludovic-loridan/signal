@@ -8,6 +8,8 @@ import { useHistory } from "../../hooks/useHistory"
 import { useRootView } from "../../hooks/useRootView"
 import { useSongFile } from "../../hooks/useSongFile"
 import { getCloud } from "../../services/cloud"
+import { saveLiveSyncPath } from "../../services/LiveSync"
+import { songStore } from "../../services/services"
 import { ElectronCallback } from "./ElectronCallback"
 
 export const ElectronCallbackHandler: FC = () => {
@@ -44,6 +46,11 @@ export const ElectronCallbackHandler: FC = () => {
         }
       }}
       onSaveFile={async () => {
+        const live = saveLiveSyncPath(songStore.song.filepath)
+        if (live !== null) {
+          await live
+          return
+        }
         if (isLoggedIn) {
           await cloudSongFile.saveSong()
         } else {

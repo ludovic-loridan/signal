@@ -3,6 +3,7 @@ import { useSetSong } from "../actions"
 import { songFromArrayBuffer } from "../actions/songFromFile"
 import { useLocalization } from "../localize/useLocalization"
 import { autoSaveService, songStore } from "../services/services"
+import { saveLiveSyncPath, stopLiveSync } from "../services/LiveSync"
 import { useSongCallback } from "./useSongCallback"
 
 // Menu and keyboard handlers can be mounted separately.
@@ -23,6 +24,11 @@ const save = async (filepath?: string) => {
     if (!path || song !== songStore.song || changed) {
       return
     }
+    const liveSave = saveLiveSyncPath(path)
+    if (liveSave !== null) {
+      await liveSave
+      return
+    }
     await window.electronAPI.saveFile(
       path,
       songToMidi(song).buffer as ArrayBuffer,
@@ -30,6 +36,7 @@ const save = async (filepath?: string) => {
     if (song !== songStore.song || changed) {
       return
     }
+    if (song.filepath !== path) stopLiveSync()
     song.filepath = path
     song.isSaved = true
     autoSaveService.onUserExplicitAction()
